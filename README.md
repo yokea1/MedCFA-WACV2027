@@ -35,7 +35,10 @@
 
 **6 open-source VLMs** · **2 datasets** (CheXlocalize and ChestX-Det10) · **4,774 image–pathology pairs** · **≈115,000 model forward passes**
 
-**Audit workflow:** Original chest X-ray and unchanged pathology question → annotated lesion-region replacement (Matched-Patch, Zero or Blur) → prediction comparison → population-level metrics and query-level CCF review. *(See manuscript Figure 1; figure asset not yet cleared for redistribution.)*
+**Audit workflow:** Original chest X-ray and unchanged pathology question → annotated lesion-region replacement (Matched-Patch, Zero or Blur) → prediction comparison → population-level metrics and query-level CCF review.
+
+<p align="center"><img src="assets/figures/figure1.png" alt="Figure 1: MedCFA lesion-localized counterfactual audit workflow" width="850"></p>
+<p align="center"><em>Figure 1. MedCFA overview: lesion-region replacement with an unchanged diagnostic question, followed by population-level and per-query audit readouts.</em></p>
 
 ### Key observations
 
@@ -59,20 +62,13 @@ Three interventions operate on the **same annotated bounding box** and keep the 
 - **SCI** (*Spurious Confidence Index*): **Recall − Δ-Flip_MP**, using proportions on a 0–1 scale. **Higher SCI is a larger warning gap, not better grounding**; pathology-localized yes-bias can inflate it.
 - **CCF** (*Counterfactual-Consistency Flagging*): groups original → matched-patch responses into **Y→Y, Y→N, N→Y, N→N**. Y→Y and N→Y are *needs-review* behavior states, not automatic clinical-error labels.
 
-<details>
-<summary><strong>Qualitative example · Supplementary Figure S3</strong></summary>
-
-The same cardiomegaly counterfactual produces **Yes → No** for HuatuoGPT-Vision and **Yes → Yes** for InternVL3. Persistence is a review signal, not definitive proof of missing lesion use.
-
-*(See Supplementary Figure S3 for the original radiograph and model-output comparison; the radiograph is not reproduced in this README pending redistribution review.)*
-
-</details>
-
 ## Main results
 
 ### Accuracy versus lesion-localized response sensitivity
 
 **Figure 2 (manuscript):** Accuracy versus matched-patch Δ-Flip across six models and two datasets, plotted on a proportion scale. The corresponding key values and full results are reported in the tables below.
+
+<p align="center"><img src="assets/figures/figure2.png" alt="Figure 2: Accuracy versus matched-patch Delta-Flip across CheXlocalize and ChestX-Det10" width="560"></p>
 
 ### Selected comparisons
 
@@ -144,18 +140,23 @@ These are negative-pair **No → Yes** transitions, not the positive-pair **Yes 
 
 Manuscript Figure 3 shows substantial variation in matched-patch sensitivity by pathology on ChestX-Det10. Asterisks mark cells with **fewer than 10 original positive predictions** and warrant caution.
 
-<details>
-<summary><strong>View Figure 3 · Per-pathology MP Δ-Flip heatmap</strong></summary>
-
-*(See manuscript Figure 3 for the original per-pathology heatmap; dense cells with fewer than 10 positive predictions are marked with an asterisk.)*
-
-</details>
+<p align="center"><img src="assets/figures/figure3.png" alt="Figure 3: Per-pathology matched-patch Delta-Flip heatmap on ChestX-Det10" width="760"></p>
+<p align="center"><em>Figure 3. Pathology-level matched-patch sensitivity on ChestX-Det10. Asterisks indicate fewer than 10 original positive predictions.</em></p>
 
 ### Per-query counterfactual consistency
 
 CCF reports query-level response patterns, complementary to aggregate flip rates. The manuscript reports **85.8%** of InternVL3's positive audit queries flagged as needs-review on CheXlocalize and **69.0%** for LLaVA-Med on ChestX-Det10. **These are review flags, not clinical error rates.**
 
 **Figure 4 (manuscript):** CCF needs-review rates by model and benchmark. The paper reports both the share flagged for review and the share in the shortcut-Yes category; these are behavioral flags, not clinical error rates.
+
+<p align="center"><img src="assets/figures/figure4.png" alt="Figure 4: CCF needs-review and shortcut-Yes rates for both datasets" width="760"></p>
+
+### Qualitative example · same patient, different model behavior
+
+The same CheXlocalize cardiomegaly counterfactual produces **Yes → No** for HuatuoGPT-Vision and **Yes → Yes** for InternVL3. Persistence is a review signal, not definitive proof of missing lesion use.
+
+<p align="center"><img src="assets/figures/figure-s3.png" alt="Supplementary Figure S3: same cardiomegaly case before and after lesion replacement with different model responses" width="760"></p>
+<p align="center"><em>Supplementary Figure S3. Same counterfactual, different model behavior. Case from CheXlocalize (CheXpert).</em></p>
 
 ## Reproduction
 
@@ -174,7 +175,7 @@ medcfa/
 
 The existing analysis scripts include `scripts/eval_classification_with_negative.py`, `scripts/eval_chestxdet10_flip_all.py`, `scripts/bootstrap_ci.py`, and `scripts/diagnose_yes_rate.py`. These are **entry points**, not verified stand-alone commands. Dataset/model setup and environment-specific paths require review before running them.
 
-**Release and data notes:** Raw chest radiographs are not redistributed here. Researchers must access datasets under the original license terms. Public paper and supplementary links will be added when available. Some results and source code are already visible in the repository; their documentation, path hygiene and permissions are being reviewed. Original figure assets will be added when redistribution permissions have been verified; no medical images are included in this README.
+**Release and data notes:** No medical-image dataset is distributed here. The selected illustrative panels in the manuscript figures remain subject to their original dataset terms. Researchers must access datasets under the original license terms. Public paper and supplementary links will be added when available. Some results and source code are already visible in the repository; their documentation, path hygiene and permissions are being reviewed. Figure assets reproduce the accepted manuscript and supplementary material; the CheXlocalize case in Supplementary Figure S3 uses CheXpert imagery. See the original datasets: [CheXlocalize](https://aimi.stanford.edu/datasets/chexlocalize) and [ChestX-Det10](https://github.com/Deepwise-AILab/ChestX-Det10-Dataset).
 
 ## Citation
 
@@ -185,5 +186,3 @@ A verified paper URL, official proceedings metadata, and publication-ready BibTe
 ---
 
 <p align="center"><sub>MedCFA audits behavioral sensitivity under defined lesion-region interventions. It is not a clinical diagnostic tool, and its readouts are not definitive evidence of a model's internal causal mechanism.</sub></p>
-
-
