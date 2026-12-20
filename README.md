@@ -21,7 +21,7 @@
 
 <p align="center">
 <strong>Paper: coming soon</strong> &nbsp; · &nbsp;
-<a href="https://github.com/yokea1/medcfa"><strong>Code repository</strong></a> (release preparation) &nbsp; · &nbsp;
+<a href="https://github.com/yokea1/MedCFA-WACV2027"><strong>Code repository</strong></a> (release preparation) &nbsp; · &nbsp;
 <strong>Supplementary: coming soon</strong>
 </p>
 
@@ -160,7 +160,7 @@ The same CheXlocalize cardiomegaly counterfactual produces **Yes → No** for Hu
 
 ## Reproduction
 
-The [public repository](https://github.com/yokea1/medcfa) currently contains evaluation and inference scripts, configurations, pair metadata and result summaries. **The repository is a research snapshot undergoing release cleanup, not yet a clean-machine-tested, one-command reproducibility package.**
+The [public repository](https://github.com/yokea1/MedCFA-WACV2027) currently contains evaluation and inference scripts, configurations, pair metadata and result summaries. **The repository is a research snapshot undergoing release cleanup, not yet a clean-machine-tested, one-command reproducibility package.**
 
 ```text
 medcfa/
@@ -186,3 +186,4 @@ A verified paper URL, official proceedings metadata, and publication-ready BibTe
 ---
 
 <p align="center"><sub>MedCFA audits behavioral sensitivity under defined lesion-region interventions. It is not a clinical diagnostic tool, and its readouts are not definitive evidence of a model's internal causal mechanism.</sub></p>
+
